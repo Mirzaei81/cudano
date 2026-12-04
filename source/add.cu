@@ -1,8 +1,8 @@
 #include <cuda/std/cmath>
 #include <stdio.h>
 #include "./utils.h"
-#define RAND_RANGE 2<<16
-__global__ void add(float* c,float* b,float* a,int length){
+#include "<nn.cuh>
+__global__ void add(float* c,float* b,float* a,int length,int scale){
     int workidx = threadIdx.x+blockIdx.x*blockDim.x;
     if (workidx<length){
         c[workidx] = b[workidx]+ a[workidx];
@@ -25,7 +25,7 @@ int main(){
 
     int threads= 256;
     int blocks = (vectorLength + threads-1)/threads;
-    add<<<blocks, threads>>>(C,B,A,vectorLength);
+    add<<<blocks, threads>>>(C,B,A,vectorLength,1);
     cudaDeviceSynchronize();
     for(int i=0;i<vectorLength;i++){
         printf("%.3f=%.3f+%.3f\n",C[i],B[i],A[i]);

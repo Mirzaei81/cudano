@@ -1,9 +1,13 @@
+#pragma once
 #define RAND_RANGE 1<<5
+#include "stdio.h"
 
-#define CUDA_CHECK(expr_to_check)                          \
+#define IDX2F(i,j,ld) ((((j)-1)*(ld))+((i)-1))
+#define CEIL_DIV(M,TILE_SIZE) dim3((M + TILE_SIZE-1)/TILE_SIZE,(M + TILE_SIZE-1)/TILE_SIZE,1)
+#define CUDA_CHECK(...)                                     \
     do                                                     \
     {                                                      \
-        cudaError_t result = expr_to_check;                \
+        cudaError_t result = (__VA_ARGS__);                   \
         if (result != cudaSuccess)                         \
         {                                                  \
             fprintf(stderr,                                \

@@ -34,6 +34,18 @@ cmake -S . -B build-cuda126 -DCMAKE_CUDA_COMPILER="C:\Program Files\NVIDIA GPU C
 Passing `CMAKE_CUDA_COMPILER` explicitly takes precedence over session PATH
 discovery.
 
+The Windows `dev` preset uses the Visual Studio 2019 x64 `cl.exe` host
+compiler for both C++ and CUDA. CMake converts this to nvcc's `-ccbin` option;
+pass the compiler executable, rather than only its directory, when overriding
+it manually:
+
+```powershell
+cmake -S . -B build/vs2019-cuda -G Ninja
+cmake --build build/vs2019-cuda --parallel
+# Equivalent manual configuration option:
+# -DCMAKE_CUDA_HOST_COMPILER="C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Tools\MSVC\14.29.30133\bin\Hostx64\x64\cl.exe"
+```
+
 # Contributing
 
 See the [CONTRIBUTING](CONTRIBUTING.md) document.

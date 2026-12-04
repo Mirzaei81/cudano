@@ -1,20 +1,6 @@
 #include <cuda/std/cmath>
 #include <stdio.h>
-#define RAND_RANGE 10
-#define CUDA_CHECK(expr_to_check)                          \
-    do                                                     \
-    {                                                      \
-        cudaError_t result = expr_to_check;                \
-        if (result != cudaSuccess)                         \
-        {                                                  \
-            fprintf(stderr,                                \
-                    "CUDA Runtime Error: %s:%i:%d = %s\n", \
-                    __FILE__,                              \
-                    __LINE__,                              \
-                    result,                                \
-                    cudaGetErrorString(result));           \
-        }                                                  \
-    } while (0)
+#include "utils.h"
 
 __global__ void matrix_transpose_kernel(const float* input, float* output, int rows, int cols) {
     int i = blockDim.x*blockIdx.x+threadIdx.x;
@@ -28,7 +14,7 @@ __global__ void matrix_transpose_kernel(const float* input, float* output, int r
 
 void initArray(float* arr,int length){
     for(int i=0;i<length;i++){
-        arr[i] = i+1;//(float)(rand() % (RAND_RANGE + 1));
+        arr[i] = (float)(rand() % (RAND_RANGE + 1));
     }
 
 }
